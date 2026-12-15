@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinch | Crear cuenta</title>
+    <link rel="icon" type="image/png" href="img/logo/clinch-logo.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="pagina-auth" spellcheck="false" autocorrect="off">
+    <main class="tarjeta-auth">
+        <header class="cabecera-auth">
+            <img class="logo-app logo-grande" src="img/logo/clinch-logo.png" alt="">
+            <h1>Clinch</h1>
+            <p>Crea tu cuenta y empieza a registrar tus entrenos</p>
+        </header>
+
+        <form id="formulario-registro">
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" maxlength="50" autocomplete="given-name" required>
+                </div>
+                <div class="campo">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido" maxlength="80" autocomplete="family-name" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" maxlength="150" autocomplete="email" required>
+            </div>
+
+            <div class="fila-doble">
+                <div class="campo">
+                    <label for="contrasena">Contraseña</label>
+                    <input type="password" id="contrasena" name="contrasena" minlength="8" autocomplete="new-password" required>
+                    <span class="ayuda">Mínimo 8 caracteres</span>
+                </div>
+                <div class="campo">
+                    <label for="repetir-contrasena">Repetir contraseña</label>
+                    <input type="password" id="repetir-contrasena" name="repetir-contrasena" minlength="8" autocomplete="new-password" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="pais">País</label>
+                <div class="fila-pais">
+                    <select id="pais" name="pais" required></select>
+                    <span id="bandera-pais" class="marco-bandera vacio"></span>
+                </div>
+            </div>
+
+            <fieldset class="grupo-campo">
+                <legend>Deporte principal</legend>
+                <div id="selector-deporte" class="selector-deporte"></div>
+            </fieldset>
+
+            <p id="mensaje-registro" class="mensaje" role="alert" hidden></p>
+            <button type="submit" id="boton-registro" class="boton boton-primario">Crear cuenta</button>
+        </form>
+
+        <p class="pie-auth">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-cliente.js"></script>
+    <script src="js/utilidades.js"></script>
+    <script src="js/deportes.js"></script>
+    <script src="js/paises.js"></script>
+    <script src="js/registro.js"></script>
+</body>
+</html>

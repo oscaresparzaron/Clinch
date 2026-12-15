@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinch | Mi calendario</title>
+    <link rel="icon" type="image/png" href="img/logo/clinch-logo.png">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/panel.css">
+    <link rel="stylesheet" href="css/calendario.css">
+</head>
+<body spellcheck="false" autocorrect="off">
+    <header class="cabecera-panel">
+        <div class="marca">
+            <img class="logo-app" src="img/logo/clinch-logo.png" alt="">
+            <span class="nombre-app">Clinch</span>
+        </div>
+        <div class="usuario-panel">
+            <span class="perfil-usuario">
+                <span id="bandera-usuario" class="marco-bandera vacio"></span>
+                <span id="nombre-usuario"></span>
+            </span>
+            <button type="button" id="boton-cerrar-sesion" class="boton boton-pequeno">Salir</button>
+        </div>
+    </header>
+
+    <main class="contenedor-panel">
+        <div id="aviso-pendientes" class="aviso" hidden>
+            <p id="texto-aviso-pendientes"></p>
+            <button type="button" id="boton-revisar-pendientes" class="boton boton-pequeno">Revisar</button>
+        </div>
+
+        <section class="zona-calendario" aria-label="Calendario">
+            <div class="barra-calendario">
+                <div class="navegacion-mes">
+                    <button type="button" id="boton-mes-anterior" class="boton boton-pequeno" aria-label="Mes anterior">&lt;</button>
+                    <h2 id="titulo-mes" aria-live="polite"></h2>
+                    <button type="button" id="boton-mes-siguiente" class="boton boton-pequeno" aria-label="Mes siguiente">&gt;</button>
+                </div>
+                <div class="acciones-calendario">
+                    <button type="button" id="boton-hoy" class="boton boton-pequeno">Hoy</button>
+                    <button type="button" id="boton-nueva-sesion" class="boton boton-pequeno boton-primario">+ Añadir</button>
+                </div>
+            </div>
+
+            <div class="dias-semana" aria-hidden="true">
+                <span>Lun</span>
+                <span>Mar</span>
+                <span>Mié</span>
+                <span>Jue</span>
+                <span>Vie</span>
+                <span>Sáb</span>
+                <span>Dom</span>
+            </div>
+            <div id="cuadricula" class="cuadricula"></div>
+
+            <ul class="leyenda">
+                <li><span class="muestra muestra-hecha"></span>Hecha</li>
+                <li><span class="muestra muestra-planificada"></span>Planificada</li>
+                <li><span class="muestra muestra-vencida"></span>Pasó el día y falta revisarla</li>
+            </ul>
+        </section>
+
+        <aside class="zona-detalle" aria-live="polite">
+            <header class="detalle-cabecera">
+                <h2 id="titulo-dia"></h2>
+                <p id="resumen-dia"></p>
+            </header>
+            <button type="button" id="boton-anadir-dia" class="boton boton-primario"></button>
+            <p id="mensaje-listado" class="mensaje" role="alert" hidden></p>
+            <p id="mensaje-dia-vacio" class="texto-suave" hidden></p>
+            <div id="lista-dia" class="lista-sesiones"></div>
+        </aside>
+    </main>
+
+    <dialog id="dialogo-sesion" class="dialogo" aria-labelledby="titulo-dialogo-sesion">
+        <h2 id="titulo-dialogo-sesion">Nueva sesión</h2>
+        <form id="formulario-sesion" novalidate>
+            <fieldset class="grupo-campo">
+                <legend>¿Qué quieres apuntar?</legend>
+                <div class="opciones-estado">
+                    <input type="radio" id="estado-hecha" name="estado" value="HECHA">
+                    <label for="estado-hecha">Ya lo hice</label>
+                    <input type="radio" id="estado-planificada" name="estado" value="PLANIFICADA">
+                    <label for="estado-planificada">Lo planifico</label>
+                </div>
+                <p id="ayuda-estado" class="ayuda-estado" hidden></p>
+            </fieldset>
+
+            <fieldset class="grupo-campo">
+                <legend>Deporte</legend>
+                <div id="selector-deporte-sesion" class="selector-deporte"></div>
+            </fieldset>
+
+            <fieldset class="grupo-campo" id="grupo-modalidad" hidden>
+                <legend>Modalidad de BJJ</legend>
+                <div class="opciones-estado">
+                    <input type="radio" id="modalidad-gi" name="modalidad" value="GI">
+                    <label for="modalidad-gi">Gi (kimono)</label>
+                    <input type="radio" id="modalidad-nogi" name="modalidad" value="NOGI">
+                    <label for="modalidad-nogi">No-gi (grappling)</label>
+                </div>
+            </fieldset>
+
+            <div class="campo">
+                <label for="fecha-sesion">Fecha</label>
+                <input type="date" id="fecha-sesion" name="fecha-sesion">
+            </div>
+
+            <div class="campo">
+                <label for="titulo-sesion">Título (opcional)</label>
+                <input type="text" id="titulo-sesion" name="titulo-sesion" maxlength="80" placeholder="Día de sparring, clase técnica...">
+            </div>
+
+            <div class="campo conmutador">
+                <input type="checkbox" id="activar-desglose" name="activar-desglose">
+                <label for="activar-desglose">Desglosar por actividades (pads, sombra, sparring...)</label>
+            </div>
+
+            <div id="zona-total" class="campo">
+                <label for="duracion-sesion">Duración total (minutos)</label>
+                <input type="number" id="duracion-sesion" name="duracion-sesion" min="1" max="600" step="1" inputmode="numeric">
+                <div id="atajos-duracion" class="atajos-duracion"></div>
+            </div>
+
+            <div id="zona-desglose" class="zona-desglose" hidden>
+                <p class="subtitulo">Toca una actividad para añadirla y pon sus minutos</p>
+                <div id="chips-actividad" class="chips"></div>
+                <div id="lista-bloques"></div>
+                <p id="total-desglose" class="resumen-desglose"></p>
+            </div>
+
+            <div class="campo">
+                <label for="notas-sesion">Notas (opcional)</label>
+                <textarea id="notas-sesion" name="notas-sesion" maxlength="500"></textarea>
+            </div>
+
+            <p id="mensaje-sesion" class="mensaje" role="alert" hidden></p>
+
+            <div class="botones-dialogo">
+                <button type="button" id="boton-cancelar-sesion" class="boton">Cancelar</button>
+                <button type="submit" id="boton-guardar-sesion" class="boton boton-primario">Guardar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="dialogo-confirmacion" class="dialogo dialogo-pequeno" aria-labelledby="titulo-confirmacion">
+        <h2 id="titulo-confirmacion"></h2>
+        <p id="texto-confirmacion"></p>
+        <div class="botones-dialogo">
+            <button type="button" id="boton-cancelar-confirmacion" class="boton">Cancelar</button>
+            <button type="button" id="boton-aceptar-confirmacion" class="boton boton-primario">Aceptar</button>
+        </div>
+    </dialog>
+
+    <div id="aviso-flotante" class="aviso-flotante" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-cliente.js"></script>
+    <script src="js/utilidades.js"></script>
+    <script src="js/deportes.js"></script>
+    <script src="js/paises.js"></script>
+    <script src="js/datos.js"></script>
+    <script src="js/calendario.js"></script>
+    <script src="js/detalle-dia.js"></script>
+    <script src="js/formulario-sesion.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+</html>
