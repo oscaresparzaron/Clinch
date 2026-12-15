@@ -1,0 +1,367 @@
+@font-face {
+    font-family: "Press Start 2P";
+    src: url("../fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "VT323";
+    src: url("../fonts/vt323-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --fondo: #0b0406;
+    --negro: #000000;
+    --caja-suave: #14080b;
+    --blanco: #f4ecec;
+    --borde-suave: #5b2a31;
+    --rojo: #d81f2f;
+    --rojo-claro: #ff4656;
+    --rojo-oscuro: #5e0f19;
+    --texto: #f4ecec;
+    --texto-suave: #b89a9f;
+    --amarillo: #ffd23f;
+    --fuente-titulos: "Press Start 2P", "Courier New", monospace;
+    --fuente-texto: "VT323", "Courier New", monospace;
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    font-size: 20px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--fondo);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 4px;
+    color: var(--texto);
+    font-family: var(--fuente-texto);
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--fuente-titulos);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--amarillo);
+}
+
+img {
+    image-rendering: pixelated;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.campo label {
+    font-family: var(--fuente-titulos);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    line-height: 1.6;
+}
+
+.campo input:not([type="checkbox"]):not([type="radio"]),
+.campo select,
+.campo textarea,
+.control {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--negro);
+    color: var(--texto);
+    border: 4px solid var(--borde-suave);
+    border-radius: 0;
+    font-family: var(--fuente-texto);
+    font-size: 1.15rem;
+    line-height: 1.25;
+}
+
+.campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.campo input:not([type="checkbox"]):not([type="radio"]):focus,
+.campo select:focus,
+.campo textarea:focus,
+.control:focus {
+    outline: none;
+    border-color: var(--rojo-claro);
+    box-shadow: 0 0 0 4px var(--rojo-oscuro);
+}
+
+.campo select option,
+.control option {
+    background: var(--negro);
+    color: var(--texto);
+}
+
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ayuda {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+.grupo-campo {
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+}
+
+.grupo-campo[hidden] {
+    display: none;
+}
+
+.grupo-campo legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-family: var(--fuente-titulos);
+    font-size: 0.55rem;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.selector-deporte {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 8px;
+}
+
+.opcion-deporte {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.opcion-deporte input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcion-deporte-caja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    padding: 10px 6px;
+    border: 4px solid var(--borde-suave);
+    background: var(--negro);
+    color: var(--texto-suave);
+    font-size: 1rem;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.opcion-deporte-caja .icono-deporte {
+    width: 32px;
+    height: 32px;
+}
+
+.opcion-deporte:hover .opcion-deporte-caja {
+    border-color: var(--rojo);
+}
+
+.opcion-deporte input:checked + .opcion-deporte-caja {
+    border-color: var(--blanco);
+    background: var(--rojo-oscuro);
+    color: var(--blanco);
+}
+
+.opcion-deporte input:focus-visible + .opcion-deporte-caja {
+    outline: 4px solid var(--amarillo);
+    outline-offset: 2px;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px 12px 40px;
+    background-color: var(--negro);
+    background-image: url("../img/ui/corazon.png");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+    background-size: 0 0;
+    color: var(--blanco);
+    border: 4px solid var(--blanco);
+    border-radius: 0;
+    font-family: var(--fuente-titulos);
+    font-size: 0.6rem;
+    line-height: 1.5;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.boton:hover:not(:disabled),
+.boton:focus-visible {
+    background-size: 18px 16px;
+    color: var(--amarillo);
+}
+
+.boton:focus-visible {
+    outline: 4px solid var(--amarillo);
+    outline-offset: 2px;
+}
+
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.boton-primario {
+    background-color: var(--rojo);
+    color: #ffffff;
+}
+
+.boton-primario:hover:not(:disabled),
+.boton-primario:focus-visible {
+    background-color: var(--rojo-claro);
+    color: #ffffff;
+}
+
+.boton-pequeno {
+    padding: 8px 12px;
+    background-image: none;
+    font-size: 0.55rem;
+}
+
+.boton-pequeno:hover:not(:disabled),
+.boton-pequeno:focus-visible {
+    border-color: var(--rojo-claro);
+}
+
+.boton-mini {
+    padding: 4px 8px;
+    background-image: none;
+    border-width: 3px;
+    border-color: var(--borde-suave);
+    color: var(--texto-suave);
+    font-family: var(--fuente-texto);
+    font-size: 1rem;
+    text-transform: none;
+}
+
+.boton-mini:hover:not(:disabled),
+.boton-mini:focus-visible {
+    border-color: var(--rojo-claro);
+    color: var(--amarillo);
+}
+
+.mensaje {
+    padding: 10px 14px;
+    margin: 0 0 16px;
+    background: var(--negro);
+    border: 4px solid var(--blanco);
+}
+
+.mensaje::before {
+    content: "* ";
+}
+
+.mensaje-error {
+    border-color: var(--rojo);
+    color: var(--rojo-claro);
+}
+
+.mensaje-exito {
+    border-color: var(--blanco);
+    color: var(--blanco);
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+}
+
+.logo-app {
+    width: 64px;
+    height: 64px;
+    display: block;
+}
+
+.icono-deporte {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+    .fila-doble {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.fila-pais {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fila-pais select {
+    flex: 1;
+    min-width: 0;
+}
+
+.marco-bandera {
+    flex: none;
+    box-sizing: border-box;
+    width: 38px;
+    height: 38px;
+    border: 3px solid var(--blanco);
+    background: var(--negro);
+    display: inline-block;
+    line-height: 0;
+}
+
+.marco-bandera.vacio {
+    border: 3px dashed var(--rojo-oscuro);
+}
+
+.bandera {
+    width: 32px;
+    height: 32px;
+    display: block;
+    image-rendering: pixelated;
+}

@@ -1,0 +1,55 @@
+.pagina-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+.tarjeta-auth {
+    width: 100%;
+    max-width: 540px;
+    padding: 32px 28px;
+    background: var(--negro);
+    border: 6px solid var(--blanco);
+}
+
+.cabecera-auth {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.cabecera-auth .logo-app {
+    margin: 0 auto 16px;
+}
+
+.cabecera-auth .logo-grande {
+    width: 112px;
+    height: 112px;
+}
+
+.cabecera-auth h1 {
+    font-size: 1.6rem;
+    color: var(--rojo-claro);
+    text-shadow: 4px 4px 0 var(--rojo-oscuro);
+}
+
+.cabecera-auth p {
+    margin-top: 14px;
+    color: var(--texto-suave);
+}
+
+.tarjeta-auth .boton {
+    width: 100%;
+}
+
+.pie-auth {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+@media (max-width: 560px) {
+    .tarjeta-auth {
+        padding: 24px 16px;
+    }
+}
